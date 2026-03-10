@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSmart - Waste Segregation Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>🌿 EcoSmart</h1>
+    <p class="subtitle">Waste Segregation Assistant + Disposal Locator + Rewards</p>
+
+    <!-- ✅ Daily Eco Challenge -->
+    <div class="challenge-box">
+      <h3>✅ Daily Eco Challenge</h3>
+      <p id="dailyChallengeText">Loading challenge...</p>
+      <button class="small-btn" onclick="completeChallenge()">Complete Challenge ✅</button>
+      <p class="challenge-note" id="challengeStatus"></p>
+    </div>
+
+    <!-- ✅ Bin Color Guide -->
+    <div class="bin-guide">
+      <h3>🗑️ Bin Color Guide</h3>
+      <div class="bin-row">
+        <div class="bin green">🟢 Wet Waste</div>
+        <div class="bin blue">🔵 Dry Waste</div>
+        <div class="bin red">🔴 E-Waste</div>
+      </div>
+      <p class="note">Tip: Follow these colors for correct segregation ✅</p>
+    </div>
+
+    <!-- ✅ Search + Voice -->
+    <div class="input-box">
+      <input id="wasteInput" type="text" placeholder="Enter waste item (e.g., banana peel, battery)" />
+      <button onclick="checkWaste()">Check</button>
+      <button class="voice-btn" onclick="startVoiceInput()">🎤</button>
+    </div>
+
+    <p class="voice-status" id="voiceStatus"></p>
+
+    <div class="location-box">
+      <label for="userLocation">Select Your Location:</label>
+      <select id="userLocation">
+        <option value="Hostel A">Hostel A</option>
+        <option value="Hostel B">Hostel B</option>
+        <option value="Block A">Block A</option>
+        <option value="Block B">Block B</option>
+        <option value="Library">Library</option>
+        <option value="Canteen">Canteen</option>
+      </select>
+    </div>
+
+    <!-- ✅ Result -->
+    <div id="resultCard" class="card hidden">
+      <h2>✅ Result</h2>
+
+      <p><b>Item:</b> <span id="itemName"></span></p>
+      <p><b>Bin Type:</b> <span id="binType"></span></p>
+      <p><b>Reason:</b> <span id="reason"></span></p>
+      <p><b>If thrown wrongly:</b> <span id="harm"></span></p>
+      <p><b>Nearest disposal:</b> <span id="nearest"></span></p>
+      <p><b>Reuse / Tip:</b> <span id="tip"></span></p>
+
+      <div class="points">
+        <p><b>Eco Points:</b> <span id="points"></span></p>
+        <p><b>Badge:</b> <span id="badge"></span></p>
+      </div>
+    </div>
+
+    <!-- ✅ NEW FEATURE: Add Custom Item -->
+    <div class="add-box">
+      <h3>➕ Add New Waste Item (Save Forever)</h3>
+
+      <div class="add-grid">
+        <input id="newItemInput" type="text" placeholder="Enter new item (e.g., curd cup)" />
+
+        <select id="newItemBin">
+          <option value="Wet Waste 🟢">Wet Waste 🟢</option>
+          <option value="Dry Waste 🔵">Dry Waste 🔵</option>
+          <option value="E-Waste 🔴">E-Waste 🔴</option>
+        </select>
+
+        <button class="save-btn" onclick="saveCustomItem()">Save Item 💾</button>
+      </div>
+
+      <p class="note" id="saveMsg"></p>
+
+      <div class="saved-items">
+        <h4>📋 Your Saved Items</h4>
+        <ul id="savedItemsList"></ul>
+        <button class="danger-btn" onclick="clearAllCustomItems()">Clear All Saved Items 🗑️</button>
+      </div>
+    </div>
+
+    <p class="footer">✅ SDG Based Project: SDG 12 | SDG 11 | SDG 13</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
